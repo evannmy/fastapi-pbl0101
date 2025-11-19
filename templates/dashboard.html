@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Halo, {{ user.username }}!</h2>
+    
+    <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px;">
+        <h3>Buat Postingan Baru</h3>
+        <form action="/post" method="post" enctype="multipart/form-data">
+            <label>Caption:</label><br>
+            <textarea name="content" rows="3" cols="50" required placeholder="Tulis sesuatu..."></textarea>
+            <br><br>
+            
+            <label>Unggah Gambar (Opsional):</label><br>
+            <input type="file" name="image" accept="image/*">
+            <br><br>
+            
+            <button type="submit">Posting</button>
+        </form>
+    </div>
+    
+    <br>
+    <p>
+        <a href="/profile/{{ user.username }}">Lihat Postingan Saya</a>
+        {% if user.is_admin %}
+         | <a href="/admin" style="color: red; font-weight: bold;">Dashboard Admin</a>
+        {% endif %}
+    </p>
+{% endblock %}

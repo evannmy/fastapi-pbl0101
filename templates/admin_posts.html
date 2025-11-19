@@ -1,0 +1,31 @@
+{% extends "admin_layout.html" %}
+
+{% block admin_content %}
+    <h3>Semua Postingan Masuk</h3>
+    <table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+        <tr style="background-color: #eee;">
+            <th>ID</th>
+            <th>Pembuat</th>
+            <th>Isi Postingan</th>
+            <th>Gambar</th>
+            <th>Tanggal Dibuat</th>
+        </tr>
+        {% for p in posts %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td><a href="/profile/{{ p.owner.username }}">{{ p.owner.username }}</a></td>
+            <td>{{ p.content }}</td>
+            <td>
+                {% if p.image_url %}
+                    <a href="{{ p.image_url }}" target="_blank">Lihat</a>
+                {% else %} - {% endif %}
+            </td>
+            <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" style="text-align:center;">Belum ada postingan masuk.</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

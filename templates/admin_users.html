@@ -1,0 +1,29 @@
+{% extends "admin_layout.html" %}
+
+{% block admin_content %}
+    <h3>Manajemen Pengguna</h3>
+    <table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+        <tr style="background-color: #eee;">
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Tanggal Gabung</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+                {% if u.is_admin %} <span style="color:red; font-weight:bold;">Admin</span>
+                {% else %} User Biasa {% endif %}
+            </td>
+            <td>
+                {% if u.created_at %} {{ u.created_at.strftime('%Y-%m-%d %H:%M') }} 
+                {% else %} - {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

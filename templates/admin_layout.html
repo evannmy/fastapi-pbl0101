@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* CSS Sederhana untuk Menu Admin */
+    .admin-header {
+        background-color: #333;
+        color: white;
+        padding: 15px;
+        border-radius: 5px 5px 0 0;
+        margin-bottom: 0;
+    }
+    .admin-nav {
+        background-color: #f4f4f4;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 0 0 5px 5px;
+    }
+    .admin-nav a {
+        text-decoration: none;
+        padding: 8px 15px;
+        color: #333;
+        border-radius: 4px;
+        margin-right: 5px;
+    }
+    .admin-nav a:hover {
+        background-color: #ddd;
+    }
+    /* Style untuk menu yang sedang aktif */
+    .admin-nav a.active {
+        background-color: #007bff;
+        color: white;
+    }
+</style>
+
+<div class="admin-header">
+    <h2 style="margin:0;">Dashboard Admin</h2>
+    <small>Selamat bekerja, {{ user.username }}</small>
+</div>
+
+<div class="admin-nav">
+    <a href="/admin" class="{{ 'active' if active_menu == 'users' else '' }}">Data Pengguna</a>
+    <a href="/admin/posts" class="{{ 'active' if active_menu == 'posts' else '' }}">Data Postingan</a>
+</div>
+
+{% block admin_content %}{% endblock %}
+
+{% endblock %}

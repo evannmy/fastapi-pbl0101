@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Hello Worlds</h1>
+    <h3>Team Members:</h3>
+    <ul>
+        {% for member in team_members %}
+            <li>{{ member }}</li>
+        {% endfor %}
+    </ul>
+    <p>Silakan Register atau Login untuk melanjutkan.</p>
+{% endblock %}
